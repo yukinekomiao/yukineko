@@ -1,7 +1,6 @@
-fastapi
-uvicorn[standard]
-jinja2
-pandas
-requests
-openpyxl
-pytest
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+jinja2==3.1.6
+bcrypt==5.1.0
+pyjwt==2.15.1
+python-dotenv==1.2.4
