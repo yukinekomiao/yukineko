@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+
+# 数据库是数据不是代码，不进仓库
+data/*.db

@@ -1,0 +1,20 @@
+from pathlib import Path
+
+# 根目录
+b_path=Path(__file__).resolve().parent.parent
+# 数据库目录
+data_dir = b_path / "data"
+# 数据库配置
+data_db = data_dir / "b_data.db"
+# excel表目录
+excel_path = b_path / "excel"
+# 图片目录
+pic_path = b_path / "pic"
+#页面位置
+templates_dir = b_path / "app" / "templates"
+#css、js地址
+static_dir = b_path / "app" / "static"
+# 地址
+HOST = "127.0.0.1"
+# 端口
+PORT = 8000
