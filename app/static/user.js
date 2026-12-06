@@ -19,11 +19,16 @@ document.getElementById("loginbt").onclick = async () => {
               }),
     })
     const data=await res.json();
-    if(data.result){
-        location.href="/"
+    if (!data.result){
+        document.getElementById("msg").textContent = data.msg
+        return;
     }
-    else{
-        document.getElementById("msg").textContent= mode==="login"?"用户名或者密码错误":"用户名已存在";
+    if(mode==="login"){
+        // 转主页
+        location.href="/"
+    }else{
+        //转登录
+        location.href="/login";
     }
 }
 

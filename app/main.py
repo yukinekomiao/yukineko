@@ -1,10 +1,15 @@
 from fastapi import FastAPI
-from app.routes import pages
+from app.routes import indexPage
 from app.routes import userPage
 from fastapi.staticfiles import StaticFiles
 from app.config import static_dir
+from app import exceptions
+from app.routes import postPage
 app=FastAPI(title="b站排行榜")
-app.include_router(pages.router)
+app.include_router(indexPage.router)
 app.include_router(userPage.userRouter)
-
+app.include_router(postPage.postRoute)
 app.mount("/static",StaticFiles(directory=static_dir),name="static")
+
+exceptions.register(app)
+

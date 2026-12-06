@@ -1,12 +1,15 @@
 import sqlite3
 from app.config import data_db
+import secrets
 conn=sqlite3.connect(data_db)
-conn.execute("""CREATE TABLE IF NOT EXISTS user(
+conn.execute("DROP TABLE IF EXISTS posts")
+conn.execute("""CREATE TABLE IF NOT EXISTS posts(
                   id INTEGER PRIMARY KEY AUTOINCREMENT,
-                  username TEXT NOT NULL UNIQUE,
-                  password_hash TEXT NOT NULL,
-                  role TEXT NOT NULL DEFAULT 'user',
-                  created_at TEXT NOT NULL DEFAULT(datetime('now'))
+                  user_id INTEGER NOT NULL,
+                  title TEXT NOT NULL,
+                  content TEXT NOT NULL,
+                  created_at TEXT NOT NULL DEFAULT(datetime('now')),
+                  FOREIGN KEY (user_id) REFERENCES user(id)
 )""")
 conn.commit()
 conn.close()

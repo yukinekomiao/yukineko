@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ post.title }} · Yukineko</title>
+  <link rel="stylesheet" href="/static/post_detail.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="back">← 回主页</a>
+    <span class="user">{{ username }}</span>
+    <a href="/logout">退出</a>
+  </header>
+
+  <article class="post">
+    <h1>{{ post.title }}</h1>
+    <p class="meta">{{ post.username }} · {{ post.created_at }}</p>
+    <div class="content">{{ post.content }}</div>
+  </article>
+</body>
+</html>

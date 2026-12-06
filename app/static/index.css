@@ -1,0 +1,124 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 90px;
+  background: #f7f8fa;
+  color: #18191c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 顶栏 */
+.topbar {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eceef2;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #fb7299;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #9499a0;
+}
+
+.user a {
+  color: #61666d;
+  text-decoration: none;
+}
+
+.user a:hover { color: #fb7299; }
+
+/* 列表 */
+main {
+  max-width: 860px;
+  margin: 24px auto 0;
+}
+
+.post {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  transition: box-shadow .15s;
+}
+
+.post:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .07);
+}
+
+.post h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.post-link {
+  color: #18191c;
+  text-decoration: none;
+}
+
+.post-link:hover { color: #fb7299; }
+
+.meta {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #9499a0;
+}
+
+.content {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #41464c;
+
+  /* 只显示两行，多的省略 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.empty {
+  padding: 70px 0;
+  text-align: center;
+  color: #9499a0;
+  font-size: 14px;
+}
+
+/* 右下角发帖按钮 */
+.fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  padding: 12px 22px;
+  font-size: 14px;
+  color: #fff;
+  background: #fb7299;
+  border-radius: 24px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(251, 114, 153, .35);
+}
+
+.fab:hover { background: #f25d8b; }
+
+@media (max-width: 640px) {
+  body { padding: 0 12px 90px; }
+  .post { padding: 16px; }
+  .post h2 { font-size: 16px; }
+}

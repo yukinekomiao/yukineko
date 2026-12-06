@@ -1,5 +1,6 @@
 from pathlib import Path
-
+import os
+from dotenv import load_dotenv
 # 根目录
 b_path=Path(__file__).resolve().parent.parent
 # 数据库目录
@@ -14,6 +15,10 @@ pic_path = b_path / "pic"
 templates_dir = b_path / "app" / "templates"
 #css、js地址
 static_dir = b_path / "app" / "static"
+
+load_dotenv(b_path / ".env")
+SECRET_KEY = os.getenv("SECRET_KEY")
+
 # 地址
 HOST = "127.0.0.1"
 # 端口

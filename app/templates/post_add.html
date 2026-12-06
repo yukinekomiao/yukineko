@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>发帖 · Yukineko</title>
+  <link rel="stylesheet" href="/static/post_add.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="back">← 回主页</a>
+    <span class="user">{{ username }}</span>
+  </header>
+
+  <main class="editor">
+    <h1>发帖</h1>
+    <input id="title" type="text" placeholder="标题" maxlength="60">
+    <textarea id="content" rows="10" placeholder="说点什么……"></textarea>
+    <p id="msg" class="msg"></p>
+    <button id="submit">发布</button>
+  </main>
+
+  <script src="/static/post_add.js"></script>
+</body>
+</html>

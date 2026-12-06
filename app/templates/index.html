@@ -1,158 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B站排行榜</title>
-<style>
-  :root {
-    --pink: #fb7299;
-    --bg: #f7f8fa;
-    --card: #ffffff;
-    --line: #eceef2;
-    --text: #18191c;
-    --muted: #9499a0;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    padding: 48px 20px 64px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 "Microsoft YaHei", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap { max-width: 920px; margin: 0 auto; }
-
-  header { margin-bottom: 24px; }
-
-  h1 {
-    margin: 0 0 8px;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: .3px;
-  }
-
-  h1::before {
-    content: "";
-    display: inline-block;
-    width: 4px;
-    height: 18px;
-    margin-right: 10px;
-    border-radius: 2px;
-    background: var(--pink);
-    vertical-align: -2px;
-  }
-
-  .sub {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--card);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .04),
-                0 10px 30px rgba(0, 0, 0, .05);
-  }
-
-  th, td {
-    padding: 6px 10px;
-    text-align: left;
-    font-size: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  th {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    background: #fbfbfc;
-    white-space: nowrap;
-  }
-
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: #fffafb; }
-
-  .rank {
-    width: 52px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .rank.top { color: var(--pink); font-weight: 600; }
-
-  .title {
-    max-width: 380px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .num {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .cat { color: #61666d; font-size: 13px; white-space: nowrap; }
-  .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
-
-  .empty {
-    padding: 40px;
-    text-align: center;
-    color: var(--muted);
-  }
-
-  @media (max-width: 680px) {
-    body { padding: 28px 12px 40px; }
-    .cat, .date { display: none; }
-    .title { max-width: 150px; }
-    th, td { padding: 11px 12px; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <title>Yukineko</title>
+  <link rel="stylesheet" href="/static/index.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>播放量前 {{ rows|length }}</h1>
-      <p class="sub">数据来源：B 站排行榜 · 每日抓取</p>
-    </header>
+  <header class="topbar">
+    <div class="logo">Yukineko</div>
+    <div class="user">
+      <span>用户 {{ username }}</span>
+      <a href="/logout">退出</a>
+    </div>
+  </header>
 
-    <table>
-      <thead>
-        <tr>
-          <th class="rank">#</th>
-          <th>UP主</th>
-          <th>标题</th>
-          <th class="num">播放量</th>
-          <th class="cat">分区</th>
-          <th class="date">抓取日期</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for row in rows %}
-        <tr>
-          <td class="rank{{ ' top' if loop.index <= 3 else '' }}">{{ loop.index }}</td>
-          <td>{{ row["up主"] }}</td>
-          <td class="title" title="{{ row['标题'] }}">{{ row["标题"] }}</td>
-          <td class="num">{{ "{:,}".format(row["播放量"]) }}</td>
-          <td class="cat">{{ row["分区"] }}</td>
-          <td class="date">{{ row["抓取日期"] }}</td>
-        </tr>
-      {% else %}
-        <tr><td colspan="6" class="empty">库里还没数据</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <main>
+    {% for p in posts %}
+    <article class="post">
+      <h2><a href="/post/{{ p.id }}" class="post-link">{{ p.title }}</a></h2>
+      <p class="meta">{{ p.username }} · {{ p.created_at }}</p>
+      <p class="content">{{ p.content }}</p>
+    </article>
+    {% else %}
+    <p class="empty">还没有帖子</p>
+    {% endfor %}
+  </main>
+
+  <a class="fab" href="/post/new">+ 发帖</a>
 </body>
 </html>

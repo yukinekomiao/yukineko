@@ -8,6 +8,8 @@ body {
         justify-content: center;
         align-items: center;
         background: #0d97d2;
+        flex-direction: column;
+        gap: 24px;
 }
 .login-box{
     width: 320px;
@@ -46,4 +48,19 @@ background: #0d97d2;
 border: none;
 border-radius: 8px;
 cursor: pointer;
+}
+
+.brand {
+  font-size: 56px;
+  font-weight: 800;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: transparent;
+  background: linear-gradient(180deg, #ffd7e8, #fb7299);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 2px #fff;
+  filter: drop-shadow(0 2px 0 #fb7299)
+          drop-shadow(0 5px 10px rgba(251, 114, 153, .35));
 }
