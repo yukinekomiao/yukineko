@@ -5,11 +5,13 @@ from fastapi.staticfiles import StaticFiles
 from app.config import static_dir
 from app import exceptions
 from app.routes import postPage
+import app.logging_conf as lc
 app=FastAPI(title="b站排行榜")
 app.include_router(indexPage.router)
 app.include_router(userPage.userRouter)
 app.include_router(postPage.postRoute)
 app.mount("/static",StaticFiles(directory=static_dir),name="static")
 
+lc.setup()
 exceptions.register(app)
 

@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 *.log
+logs/
 
 # 本机配置和密钥，绝对不能进仓库
 .env
