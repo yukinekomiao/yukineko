@@ -1,8 +1,7 @@
 import app.db.sqlite as sl
 import sqlite3
-from openai import OpenAI
-from app.config import DEEPSEEK_KEY
-client = OpenAI(api_key=DEEPSEEK_KEY, base_url="https://api.deepseek.com/v1")
+import app.agent as ag
+
 def findPostIndex():
     sql="""select p.id,p.title,p.content,p.user_id,p.created_at,u.username
             from posts p
@@ -26,16 +25,9 @@ def addPostService(user_id,title,content):
     return sl.insert(sql,(user_id,title,content)) 
 
 def summarize_post(post_id)-> str | None:
-    post = findPostContentById(post_id)
-    if post is None:
-        return None
-    prompt = f"把下面这帖子总结成三句话:\n{post['title']}\n正文:{post['content']}"
-    resp = client.chat.completions.create(
-    model="deepseek-chat",
-    messages=[
-        {"role":"system","content":"尽量简短"},
-        {"role":"user","content":prompt}
-        ],
-    )
-    return resp.choices[0].message.content
+    
+    return ag.run(f"帮我总结id是{post_id}的帖子")
+    
+    
+    
     

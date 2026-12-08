@@ -19,7 +19,7 @@ static_dir = b_path / "app" / "static"
 load_dotenv(b_path / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEEPSEEK_KEY = os.getenv("DEEPSEEK_KEY")
-
+DEEPSEEK_URL = "https://api.deepseek.com/v1"
 # 地址
 HOST = "127.0.0.1"
 # 端口
