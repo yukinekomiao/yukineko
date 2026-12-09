@@ -3,6 +3,7 @@ class postForm(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     title: str=Field(max_length=60)
     content: str
+    img_name: str | None = None
 
     @field_validator("title","content")
     @classmethod

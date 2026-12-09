@@ -11,15 +11,22 @@
     <span class="user">{{ username }}</span>
     <a href="/logout">退出</a>
   </header>
-  <div class="summary">
-    <button id="btn" data-id="{{post.id}}">总结这贴</button>
-    <p id="sumBox" class="summary-body"></p>
-  </div>
   <article class="post">
     <h1>{{ post.title }}</h1>
     <p class="meta">{{ post.username }} · {{ post.created_at }}</p>
     <div class="content">{{ post.content }}</div>
+    {% if post.img_name %}
+    <img class="post-img" src="/pic/{{ post.img_name }}" alt="">
+    {% endif %}
   </article>
+
+  <div class="ai-box">
+    <div class="ai-head">
+      <span class="ai-tag">AI 摘要</span>
+      <button id="btn" class="ai-btn" data-id="{{ post.id }}">总结这帖</button>
+    </div>
+    <p id="sumBox" class="ai-body"></p>
+  </div>
   <script src="/static/post_detail.js"></script>
 </body>
 </html>

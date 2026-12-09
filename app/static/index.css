@@ -117,8 +117,58 @@ main {
 
 .fab:hover { background: #f25d8b; }
 
+/* 分页 */
+.pager {
+  max-width: 860px;
+  margin: 26px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pager a,
+.pager span {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #61666d;
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color .15s, background .15s, border-color .15s;
+}
+
+.pager a:hover {
+  color: #fb7299;
+  background: #fff7fa;
+  border-color: #ffd6e4;
+}
+
+.pager .cur {
+  font-weight: 600;
+  color: #fff;
+  background: #fb7299;
+  border-color: #fb7299;
+}
+
+.pager .disabled {
+  color: #c9ccd1;
+  background: #f7f8fa;
+  cursor: not-allowed;
+}
+
 @media (max-width: 640px) {
   body { padding: 0 12px 90px; }
   .post { padding: 16px; }
   .post h2 { font-size: 16px; }
+  .pager { gap: 6px; }
+  .pager a,
+  .pager span { min-width: 30px; height: 30px; padding: 0 9px; font-size: 12px; }
 }

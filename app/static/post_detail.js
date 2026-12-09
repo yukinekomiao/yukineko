@@ -6,3 +6,4 @@ document.getElementById("btn").onclick = async () =>{
          document.getElementById("sumBox").textContent = data.data;
        }
 }
+

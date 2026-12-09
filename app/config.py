@@ -15,6 +15,8 @@ pic_path = b_path / "pic"
 templates_dir = b_path / "app" / "templates"
 #css、js地址
 static_dir = b_path / "app" / "static"
+#每页多少条
+PAGE_SIZE = 10
 
 load_dotenv(b_path / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")

@@ -1,4 +1,4 @@
-from fastapi import Request,APIRouter,Depends
+from fastapi import Request,APIRouter,Depends,UploadFile
 from fastapi.templating import Jinja2Templates
 from app.auth import current_user
 from app.services import postservice as ps
@@ -17,7 +17,7 @@ def newPostRoute(request: Request,user_id: int=Depends(current_user)):
 
 @postRoute.post("/post/new/add")
 def addPostRoute(form: postForm,user_id: int=Depends(current_user)):
-    bl=ps.addPostService(user_id,form.title,form.content)
+    bl=ps.addPostService(user_id,form.title,form.content,form.img_name)
     if bl:
         logger.info("用户%s发了一贴",user_id)
         return {"result": True, "data": ""}
@@ -39,3 +39,9 @@ def postSummay(post_id: int,user_id: int=Depends(current_user)):
     if summ is None:
         return {"result":False,"msg":"帖子不存在"}
     return {"result":True,"data":summ}
+
+@postRoute.post("/upload")
+async def uploadImg(img: UploadFile,user_id:int =Depends(current_user)):
+    data = await img.read()
+    return ps.save_ImgService(img,data)
+        

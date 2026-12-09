@@ -26,6 +26,30 @@
     {% endfor %}
   </main>
 
+  {% if pages > 1 %}
+  <nav class="pager">
+    {% if page > 1 %}
+    <a class="pg-arrow" href="/?page={{ page - 1 }}">上一页</a>
+    {% else %}
+    <span class="pg-arrow disabled">上一页</span>
+    {% endif %}
+
+    {% for p in range(1, pages + 1) %}
+      {% if p == page %}
+      <span class="pg-num cur">{{ p }}</span>
+      {% else %}
+      <a class="pg-num" href="/?page={{ p }}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if page < pages %}
+    <a class="pg-arrow" href="/?page={{ page + 1 }}">下一页</a>
+    {% else %}
+    <span class="pg-arrow disabled">下一页</span>
+    {% endif %}
+  </nav>
+  {% endif %}
+
   <a class="fab" href="/post/new">+ 发帖</a>
 </body>
 </html>

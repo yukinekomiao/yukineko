@@ -88,3 +88,95 @@ body {
   font-size: 13px;
   color: #f56c6c;
 }
+
+/* 图片上传 */
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 虚线框：用 <label for="file"> 点它就等于点 file 输入框 */
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px;
+  border: 1.5px dashed #dcdfe6;
+  border-radius: 10px;
+  background: #fafbfc;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.upload-box:hover {
+  border-color: #fb7299;
+  background: #fff7fa;
+}
+
+.upload-plus {
+  font-size: 20px;
+  line-height: 1;
+  color: #fb7299;
+}
+
+.upload-tip {
+  font-size: 12px;
+  color: #9499a0;
+}
+
+/* 已选图的预览 */
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #eceef2;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+/* display:flex 会盖掉 hidden 属性，得手动再关一次 */
+.preview[hidden] { display: none; }
+
+.preview img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eceef2;
+}
+
+.preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.preview-name {
+  font-size: 12px;
+  color: #61666d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-replace {
+  align-self: flex-start;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #fb7299;
+  background: #fff0f5;
+  border: 1px solid #ffd6e4;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.preview-replace:hover {
+  color: #fff;
+  background: #fb7299;
+  border-color: #fb7299;
+}
