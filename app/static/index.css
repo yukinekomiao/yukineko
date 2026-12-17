@@ -1,9 +1,12 @@
 * { box-sizing: border-box; }
 
+::selection { background: #ffd6e4; }
+
 body {
   margin: 0;
   padding: 0 20px 90px;
-  background: #f7f8fa;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffeef4 0%, #f7f8fa 320px);
   color: #18191c;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                "Microsoft YaHei", system-ui, sans-serif;
@@ -13,12 +16,15 @@ body {
 /* 顶栏 */
 .topbar {
   max-width: 860px;
-  margin: 0 auto;
-  padding: 18px 0;
+  margin: 16px auto 0;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #eceef2;
+  background: #fff;
+  border: 1px solid #f3e4ea;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(251, 114, 153, .06);
 }
 
 .logo {
@@ -43,6 +49,44 @@ body {
 
 .user a:hover { color: #fb7299; }
 
+/* 搜索栏 */
+.searchbar {
+  max-width: 860px;
+  margin: 20px auto 0;
+  display: flex;
+  gap: 8px;
+}
+
+.searchbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #18191c;
+  background: #fff;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  outline: none;
+}
+
+.searchbar input:focus {
+  border-color: #fb7299;
+  box-shadow: 0 0 0 3px rgba(251, 114, 153, .14);
+}
+
+.searchbar button {
+  padding: 0 20px;
+  font-size: 14px;
+  color: #fff;
+  background: #fb7299;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.searchbar button:hover { background: #f25d8b; }
+
 /* 列表 */
 main {
   max-width: 860px;
@@ -51,15 +95,18 @@ main {
 
 .post {
   background: #fff;
+  border: 1px solid #eef0f3;
   border-radius: 12px;
   padding: 20px 22px;
   margin-bottom: 14px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
-  transition: box-shadow .15s;
+  transition: box-shadow .15s, border-color .15s, transform .15s;
 }
 
 .post:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .07);
+  border-color: #ffd6e4;
+  box-shadow: 0 6px 18px rgba(251, 114, 153, .12);
+  transform: translateY(-1px);
 }
 
 .post h2 {
@@ -113,9 +160,10 @@ main {
   border-radius: 24px;
   text-decoration: none;
   box-shadow: 0 6px 18px rgba(251, 114, 153, .35);
+  transition: background .15s, transform .15s;
 }
 
-.fab:hover { background: #f25d8b; }
+.fab:hover { background: #f25d8b; transform: translateY(-1px); }
 
 /* 分页 */
 .pager {
@@ -164,6 +212,198 @@ main {
   cursor: not-allowed;
 }
 
+/* AI 对话浮窗 */
+.chat-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 88px;
+  width: 52px;
+  height: 52px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fb7299;
+  background: #fff;
+  border: 1px solid #ffd6e4;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(251, 114, 153, .25);
+  transition: background .15s, color .15s;
+}
+
+.chat-fab:hover {
+  color: #fff;
+  background: #fb7299;
+}
+
+.chatpanel {
+  position: fixed;
+  right: 28px;
+  bottom: 152px;
+  width: 340px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .14);
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* display:flex 会盖掉 hidden 属性，得手动再关一次 */
+.chatpanel[hidden] { display: none; }
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eceef2;
+}
+
+.chat-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fb7299;
+}
+
+.chat-close {
+  padding: 0 4px;
+  font-size: 18px;
+  line-height: 1;
+  color: #9499a0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.chat-close:hover { color: #fb7299; }
+
+.chat-msgs {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #9499a0;
+}
+
+.msg-me,
+.msg-ai {
+  max-width: 84%;
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg-me {
+  align-self: flex-end;
+  color: #fff;
+  background: #fb7299;
+}
+
+.msg-ai {
+  align-self: flex-start;
+  color: #41464c;
+  background: #f7f8fa;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #eceef2;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #18191c;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  outline: none;
+}
+
+.chat-form input:focus { border-color: #fb7299; }
+
+.chat-form button {
+  padding: 0 16px;
+  font-size: 13px;
+  color: #fff;
+  background: #fb7299;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.chat-form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* 用户中心：标题行 + tab */
+.page-head {
+  max-width: 860px;
+  margin: 22px auto 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.page-head .sub {
+  font-size: 12px;
+  color: #9499a0;
+}
+
+.tabbar {
+  max-width: 860px;
+  margin: 16px auto 0;
+  display: flex;
+  gap: 8px;
+}
+
+.tabbar a {
+  padding: 7px 16px;
+  font-size: 13px;
+  color: #61666d;
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: color .15s, background .15s, border-color .15s;
+}
+
+.tabbar a:hover {
+  color: #fb7299;
+  border-color: #ffd6e4;
+}
+
+.tabbar a.cur {
+  color: #fff;
+  background: #fb7299;
+  border-color: #fb7299;
+}
+
 @media (max-width: 640px) {
   body { padding: 0 12px 90px; }
   .post { padding: 16px; }
@@ -171,4 +411,6 @@ main {
   .pager { gap: 6px; }
   .pager a,
   .pager span { min-width: 30px; height: 30px; padding: 0 9px; font-size: 12px; }
+  .chat-fab { right: 16px; }
+  .chatpanel { right: 12px; left: 12px; width: auto; bottom: 140px; }
 }

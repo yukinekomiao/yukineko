@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/favicon.svg">
   <title>{{ post.title }} · Yukineko</title>
   <link rel="stylesheet" href="/static/post_detail.css"/>
 </head>
@@ -13,7 +15,7 @@
   </header>
   <article class="post">
     <h1>{{ post.title }}</h1>
-    <p class="meta">{{ post.username }} · {{ post.created_at }}</p>
+    <p class="meta">{{ post.username }} · {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
     <div class="content">{{ post.content }}</div>
     {% if post.img_name %}
     <img class="post-img" src="/pic/{{ post.img_name }}" alt="">
@@ -27,6 +29,50 @@
     </div>
     <p id="sumBox" class="ai-body"></p>
   </div>
+  <section class="comments">
+    <h2 class="cm-title">评论 <span class="cm-count" id="cmCount">{{ tops|length }}</span></h2>
+
+    <form id="cmForm" class="cm-form" data-post="{{ post.id }}">
+      <input id="cmParent" type="hidden" value="">
+      <div id="cmReplyTip" class="cm-tip" hidden>
+        回复 <strong id="cmReplyTo"></strong>
+        <button type="button" id="cmCancel" class="cm-cancel">取消</button>
+      </div>
+      <textarea id="cmInput" class="cm-input" rows="3" maxlength="500"
+                placeholder="说点什么…" required></textarea>
+      <div class="cm-actions">
+        <span id="cmMsg" class="cm-msg"></span>
+        <button type="submit" id="cmSend" class="cm-send">发表评论</button>
+      </div>
+    </form>
+
+    <div id="cmList" class="cm-list">
+      {% for c in tops %}
+      <div class="cm-item" data-id="{{ c.id }}">
+        <p class="cm-head">
+          <span class="cm-user">{{ c.username }}</span>
+          <span class="cm-time">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+        </p>
+        <p class="cm-body">{{ c.content }}</p>
+        <button type="button" class="cm-reply-btn"
+                data-id="{{ c.id }}" data-name="{{ c.username }}">回复</button>
+
+        <div class="cm-replies">
+          {% for r in replies.get(c.id, []) %}
+          <div class="cm-reply" data-id="{{ r.id }}">
+            <p class="cm-head">
+              <span class="cm-user">{{ r.username }}</span>
+              <span class="cm-time">{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </p>
+            <p class="cm-body">{{ r.content }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
   <script src="/static/post_detail.js"></script>
 </body>
 </html>

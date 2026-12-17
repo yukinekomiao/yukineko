@@ -28,7 +28,7 @@ def userLoginRoute(form: UserLoginForm,response: Response):
 @userRouter.post("/userSign")
 def userSignRoute(form: UserLoginForm):
     bl = us.userSignService(form.username,form.password)
-    if bl:
+    if bl is not None:
         return {"result": True,"data":""}
     else:
         return {"result": False,"msg":"用户名已存在"}

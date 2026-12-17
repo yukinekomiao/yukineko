@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/favicon.svg">
   <title>Yukineko</title>
   <link rel="stylesheet" href="/static/index.css">
 </head>
@@ -9,20 +11,28 @@
   <header class="topbar">
     <div class="logo">Yukineko</div>
     <div class="user">
+      <a href="/me">我的</a>
       <span>用户 {{ username }}</span>
       <a href="/logout">退出</a>
     </div>
   </header>
 
+  <form class="searchbar" action="/" method="get">
+    <input type="search" name="keyword" value="{{ keyword }}" placeholder="搜标题或内容">
+    <button type="submit">搜</button>
+  </form>
+
   <main>
     {% for p in posts %}
     <article class="post">
       <h2><a href="/post/{{ p.id }}" class="post-link">{{ p.title }}</a></h2>
-      <p class="meta">{{ p.username }} · {{ p.created_at }}</p>
+      <p class="meta">{{ p.username }} · {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
       <p class="content">{{ p.content }}</p>
     </article>
     {% else %}
-    <p class="empty">还没有帖子</p>
+    <p class="empty">
+      {% if keyword %}没有搜到「{{ keyword }}」相关的帖子{% else %}还没有帖子{% endif %}
+    </p>
     {% endfor %}
   </main>
 
@@ -51,5 +61,23 @@
   {% endif %}
 
   <a class="fab" href="/post/new">+ 发帖</a>
+
+  <button class="chat-fab" id="chatBtn" type="button">AI</button>
+
+  <section class="chatpanel" id="chatPanel" hidden>
+    <header class="chat-head">
+      <span class="chat-title">问问鱼鱼</span>
+      <button class="chat-close" id="chatClose" type="button">×</button>
+    </header>
+    <div class="chat-msgs" id="chatMsgs">
+      <p class="chat-tip">可以问我「论坛里提到鱼鱼的帖子有哪些」</p>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="问点什么…" autocomplete="off">
+      <button type="submit" id="chatSend">发</button>
+    </form>
+  </section>
+
+  <script src="/static/chat.js"></script>
 </body>
 </html>

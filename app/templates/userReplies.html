@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/favicon.svg">
+  <title>回复我的 · Yukineko</title>
+  <link rel="stylesheet" href="/static/index.css">
+  <style>
+    .reply {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    }
+    .reply-head {
+      margin: 0 0 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12px;
+      color: #9499a0;
+    }
+    .reply-user {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fb7299;
+    }
+    .reply-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #41464c;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .quote {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #61666d;
+      background: #f7f8fa;
+      border-left: 3px solid #ffd6e4;
+      border-radius: 0 8px 8px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .quote::before {
+      content: "我说：";
+      color: #c9ccd1;
+    }
+    .reply-post {
+      margin: 12px 0 0;
+      font-size: 12px;
+    }
+    .reply-post a {
+      color: #61666d;
+      text-decoration: none;
+    }
+    .reply-post a:hover { color: #fb7299; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="logo" style="text-decoration:none">Yukineko</a>
+    <div class="user">
+      <a href="/">回主页</a>
+      <span>用户 {{ username }}</span>
+      <a href="/logout">退出</a>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <h1>回复我的</h1>
+    <span class="sub">{{ replies|length }} 条</span>
+  </div>
+
+  <nav class="tabbar">
+    <a href="/me">我的帖子</a>
+    <a href="/replies" class="cur">回复我的</a>
+  </nav>
+
+  <main>
+    {% for r in replies %}
+    <article class="reply">
+      <p class="reply-head">
+        <span class="reply-user">{{ r.reply_user }}</span>
+        <span>回复了你</span>
+        <span>{{ r.reply_time.strftime('%Y-%m-%d %H:%M') }}</span>
+      </p>
+      <p class="reply-body">{{ r.reply_text }}</p>
+      <p class="quote">{{ r.my_text }}</p>
+      <p class="reply-post">在《<a href="/post/{{ r.post_id }}">{{ r.title }}</a>》</p>
+    </article>
+    {% else %}
+    <p class="empty">还没有人回复你</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

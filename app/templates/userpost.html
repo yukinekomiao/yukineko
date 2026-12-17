@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/favicon.svg">
+  <title>我的帖子 · Yukineko</title>
+  <link rel="stylesheet" href="/static/index.css">
+  <style>
+    .back-home {
+      display: inline-block;
+      max-width: 860px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: #61666d;
+      text-decoration: none;
+    }
+    .back-home:hover { color: #fb7299; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="logo" style="text-decoration:none">Yukineko</a>
+    <div class="user">
+      <a href="/">回主页</a>
+      <span>用户 {{ username }}</span>
+      <a href="/logout">退出</a>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <h1>我发过的帖子</h1>
+    <span class="sub">共 {{ pages }} 页</span>
+  </div>
+
+  <nav class="tabbar">
+    <a href="/me" class="cur">我的帖子</a>
+    <a href="/replies">回复我的</a>
+  </nav>
+
+  <main>
+    {% for p in rows %}
+    <article class="post">
+      <h2><a href="/post/{{ p.id }}" class="post-link">{{ p.title }}</a></h2>
+      <p class="meta">{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+      <p class="content">{{ p.content }}</p>
+    </article>
+    {% else %}
+    <p class="empty">你还没发过帖子，<a href="/post/new" style="color:#fb7299">去发一个</a></p>
+    {% endfor %}
+  </main>
+
+  {% if pages > 1 %}
+  <nav class="pager">
+    {% if page > 1 %}
+    <a class="pg-arrow" href="/me?page={{ page - 1 }}">上一页</a>
+    {% else %}
+    <span class="pg-arrow disabled">上一页</span>
+    {% endif %}
+
+    {% for p in range(1, pages + 1) %}
+      {% if p == page %}
+      <span class="pg-num cur">{{ p }}</span>
+      {% else %}
+      <a class="pg-num" href="/me?page={{ p }}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if page < pages %}
+    <a class="pg-arrow" href="/me?page={{ page + 1 }}">下一页</a>
+    {% else %}
+    <span class="pg-arrow disabled">下一页</span>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  <a class="fab" href="/post/new">+ 发帖</a>
+</body>
+</html>

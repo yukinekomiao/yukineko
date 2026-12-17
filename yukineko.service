@@ -1,0 +1,13 @@
+[Unit]
+Description=Yukineko forum
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+WorkingDirectory=/root/yukineko
+ExecStart=/root/yukineko/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 80
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

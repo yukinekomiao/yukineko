@@ -1,6 +1,6 @@
 from fastapi import Request,HTTPException
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse,RedirectResponse
 import logging
 
 log = logging.getLogger(__name__)
@@ -15,6 +15,8 @@ def register(app):
     @app.exception_handler(HTTPException)
     def http_handle(request: Request,exc: HTTPException):
         log.warning("请求被拒: %s %s",request.method,request.url.path)
+        if exc.status_code == 401 and "text/html" in request.headers.get("accept",""):
+             return RedirectResponse("/login",status_code=303)
         return JSONResponse(
                                     {"result":False,"msg":exc.detail},
                                     status_code = exc.status_code

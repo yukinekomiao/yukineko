@@ -4,9 +4,10 @@ __pycache__/
 .pytest_cache/
 *.log
 logs/
-
+pic/
 # 本机配置和密钥，绝对不能进仓库
 .env
 
 # 数据库是数据不是代码，不进仓库
 data/*.db
+data/*.bak

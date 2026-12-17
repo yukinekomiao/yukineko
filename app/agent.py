@@ -1,62 +1,53 @@
-from app.services import postservice
-import logging
 from openai import OpenAI
 from app.config import DEEPSEEK_KEY,DEEPSEEK_URL
+from app.tools import Tools,TOOL_IMPL
+from app.services import tokenService
 import json
-
+import time
 client = OpenAI(api_key=DEEPSEEK_KEY,base_url=DEEPSEEK_URL)
-log = logging.getLogger(__name__)
-def get_post(post_id)-> dict:
-    log.info(f"ai调用了查询get_post,查询{post_id}的帖子")
-    if not isinstance(post_id,int) or post_id<=0:
-        return {"result": False,"msg":"post_id必须是正整数"}
-    post = postservice.findPostContentById(post_id)
-    if post is None:
-        return {"result": False,"msg":"没有查询到帖子"}
-    return  {"result": True,"data":{"title":post["title"],"content":post["content"]}}
 
-Tools = [{
-            "type": "function",
-            "function": {
-                "name": "get_post",
-                "description": "根据帖子的id查询帖子详情读取标题、内容等,返回字典",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "post_id":{
-                            "type":"integer",
-                            "description": "帖子的id",
-                        }
-                    }
-                },
-                "requered":["post_id"]
-            }
-}]
+def record_usage(user_id,resp,tool_name,duration_ms):
+    u= resp.usage
+    tokenService.save_token_log(user_id,resp.model,u.prompt_tokens,
+                                getattr(u,"prompt_cache_hit_tokens",0) or 0,
+                                getattr(u,"prompt_cache_miss_tokens",0) or 0,
+                                u.completion_tokens,u.total_tokens,tool_name,duration_ms) 
 
-def run(question: str,system: str = "你是一个资深的帖子总结师，你可以用精短的话语总结出一个帖子的精要内容",max_steps: int=8)-> str:
+
+def run(user_id,question: str,system: str ,max_steps: int=8)-> str:
     messages = [
-        {"role":"system","content": system},
+        {"role":"system","content":"回答用纯文本，不要用 Markdown 符号（**、#、>、-）,也不要把id透露给用户。"+system},
         {"role":"user","content": question}
         ]
     
     for _ in range(max_steps):
+        start = time.perf_counter()
         resp = client.chat.completions.create(
-            model = "deepseek-chat",
+            model = "deepseek-flash",
             messages= messages,
             tools=Tools,
         )
+        end = time.perf_counter()
+        duration_ms = int((end-start)*1000)
         msg = resp.choices[0].message
         messages.append(msg.model_dump())
 
+        tool_names = []
         if not msg.tool_calls:
-            return msg.content
-
+            record_usage(user_id,resp,",".join(tool_names),duration_ms)
+            return {"result":True,"data":msg.content}
         for call in msg.tool_calls:
+            tool_names.append(call.function.name)
             args = json.loads(call.function.arguments)
-            if call.function.name == "get_post":
-                result = get_post(args["post_id"])
+            fn = TOOL_IMPL.get(call.function.name)
+            if fn is None:
+                return {"result": False,"msg": "没有这个工具"}
+            result = fn(args)
             messages.append({
                 "role": "tool",
                 "tool_call_id": call.id,
                 "content": json.dumps(result,ensure_ascii=False)
             })
+        
+        record_usage(user_id,resp,",".join(tool_names),duration_ms)
+    return {"result":False,"msg":"抱歉我没想出答案！"}
